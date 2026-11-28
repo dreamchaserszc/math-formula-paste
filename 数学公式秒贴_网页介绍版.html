@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数学公式秒贴 · 复制文字按一下快捷键，进 Word 直接变标准公式</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f4f7f5;
+      color: #1e293b;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "PingFang SC", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 60px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      border: 1px solid #d1fae5;
+      border-radius: 20px;
+      padding: 32px 34px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+      margin-bottom: 24px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #bbf7d0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #166534;
+    }
+    .mt-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 28px;
+      line-height: 1.35;
+      color: #0f172a;
+    }
+    .hero-desc {
+      margin: 0 0 22px;
+      font-size: 15.5px;
+      color: #334155;
+      line-height: 1.75;
+    }
+    kbd {
+      display: inline-block;
+      padding: 2px 8px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-bottom-width: 2px;
+      border-radius: 6px;
+      margin: 0 3px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .feature-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .feature-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #15803d;
+      margin-bottom: 4px;
+    }
+    .feature-text {
+      font-size: 13px;
+      color: #475569;
+    }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .pain-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #f59e0b;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .pain-card h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #b45309;
+    }
+    .pain-card p {
+      margin: 0;
+      font-size: 13px;
+      color: #475569;
+    }
+    .tip-bar {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .scene-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: #16a34a;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-size: 19px;
+      color: #0f172a;
+    }
+    .copy-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .copy-btn:hover {
+      border-color: #16a34a;
+      color: #15803d;
+      background: #f0fdf4;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 820px) {
+      .compare-row { grid-template-columns: 1fr; }
+      .arrow-col { flex-direction: row !important; padding: 4px 0; }
+    }
+    .before-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .box-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .after-box {
+      background: #ffffff;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: inset 0 2px 6px rgba(22, 163, 74, 0.04);
+    }
+    .after-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #15803d;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    pre.raw-text {
+      margin: 0;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      color: #334155;
+      line-height: 1.7;
+    }
+    .arrow-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: #16a34a;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .arrow-pill {
+      background: #dcfce7;
+      color: #166534;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 11px;
+    }
+    .word-paper {
+      font-family: "SimSun", "Songti SC", serif;
+      font-size: 16px;
+      color: #111827;
+      line-height: 2.0;
+    }
+    /* Pure CSS Equation Styling */
+    .m-eq {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.05em;
+      font-family: "Times New Roman", Georgia, serif;
+      padding: 1px 4px;
+      margin: 0 1px;
+      border-radius: 4px;
+      border: 1px dashed transparent;
+      cursor: pointer;
+      vertical-align: middle;
+      line-height: 1.3;
+      transition: all 0.15s ease;
+    }
+    .m-eq:hover {
+      border-color: #16a34a;
+      background: rgba(22, 163, 74, 0.09);
+    }
+    .m-v { font-style: italic; }
+    .m-op { padding: 0 0.16em; }
+    .m-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.14em;
+      font-size: 0.9em;
+      line-height: 1.06;
+    }
+    .m-num {
+      padding: 0 0.22em 0.08em;
+      border-bottom: 1.15px solid currentColor;
+      white-space: nowrap;
+    }
+    .m-den {
+      padding: 0.08em 0.22em 0;
+      white-space: nowrap;
+    }
+    .m-sqrt {
+      display: inline-flex;
+      align-items: stretch;
+      vertical-align: middle;
+      margin: 0 0.06em;
+    }
+    .m-rad {
+      font-size: 1.14em;
+      line-height: 1;
+      margin-right: -0.04em;
+    }
+    .m-radicand {
+      border-top: 1.15px solid currentColor;
+      padding: 0.04em 0.14em 0 0.08em;
+      line-height: 1.08;
+    }
+    .m-sup {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      top: -0.48em;
+      margin-left: 0.03em;
+    }
+    .m-sub {
+      font-size: 0.72em;
+      line-height: 0;
+      position: relative;
+      bottom: -0.26em;
+      margin-left: 0.03em;
+    }
+    .m-tall-fence {
+      font-size: 1.32em;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .switch-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+    .switch-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #475569;
+      font-weight: 600;
+    }
+    .switch-btn.active-black {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .switch-btn.active-red {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .footer-note {
+      font-size: 12.5px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 14px;
+      margin-top: 14px;
+      line-height: 1.75;
+    }
+    /* Modal */
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header class="hero">
+      <div class="badge-row">
+        <span class="pill"><span class="mt-icon">MT</span> 数学公式秒贴 · 一线数学老师出卷备课小助手</span>
+        <span style="font-size:12.5px;color:#64748b;">支持 Microsoft Word &amp; WPS 文字 · 免安装绿色便携版</span>
+      </div>
+      <h1>出卷再也不用重敲公式了：复制文字按一下快捷键，进 Word 直接变标准公式</h1>
+      <p class="hero-desc">
+        不用学任何排版代码，也不用打开转换网站来回倒腾。不管是从<strong>豆包、DeepSeek</strong>复制的带代码回答，还是在<strong>旧卷子、微信群</strong>随手敲的纯文字算式，切回 Word 点好光标按一下
+        <kbd>Ctrl + Shift + M</kbd> 直接出结果——<strong>贴进去的绝不是死图片，电脑里装有 MathType 的老师直接双击就能用 MathType 打开继续编辑！</strong>
+      </p>
+      <div class="feature-grid">
+        <div class="feature-box">
+          <div class="feature-title">✓ 双击直接用 MathType 编辑</div>
+          <div class="feature-text">生成标准内嵌公式对象，在 Word 里双击即可弹出 MathType 改数字、添符号，跟平时手打的完全一样。</div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-title">✓ 零代码门槛</div>
+          <div class="feature-text">普通老师不会代码也能用：AI 吐出的符号、平时手打的 1/2x²、√3/2、几何符号与比例全都能认。</div>
+        </div>
+        <div class="feature-box">
+          <div class="feature-title">✓ 字号颜色自动跟随 &amp; 整卷秒转</div>
+          <div class="feature-text">正文五号就贴五号，红笔批注自动变红；整份 .docx 试卷复制文件按一下快捷键，不到 1 秒全部转完。</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="pain-grid">
+      <div class="pain-card">
+        <h3>痛点一：AI 出题一秒钟，删代码半小时</h3>
+        <p>豆包、DeepSeek 写解析很快，可一粘进 Word 满屏都是美元符号、反斜杠和花括号，删符号删到眼花。</p>
+      </div>
+      <div class="pain-card">
+        <h3>痛点二：旧卷子、微信群拷来全是干瘪斜杠</h3>
+        <p>网页题库、家长群拷来的算式变成 y=-1/2x^2、全角宽体字或缩成豆丁大的 ½，以前只能一个个重敲公式框。</p>
+      </div>
+      <div class="pain-card">
+        <h3>痛点三：别人发来的整份卷子改不动</h3>
+        <p>卷子里混着 Word 自带公式框，同组老师想统一用 MathType 双击改题，一题题手动转换太耗精力。</p>
+      </div>
+    </section>
+
+    <div class="tip-bar">
+      💡 <strong>直接看真实前后对比：</strong>点击右侧「秒贴进 Word 后」里的<strong>任意数学公式</strong>，可查看双击调用 MathType 说明；点击右上角按钮可直接复制原句去您的 Word 实测。
+    </div>
+
+    <!-- 场景一 -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="scene-tag">场景一</span>
+          <h2>从豆包 / DeepSeek 复制过来的“带代码回答”</h2>
+        </div>
+        <button class="copy-btn" onclick="copySample('raw-1', this)">📋 复制这段去 Word 试试</button>
+      </div>
+      <div class="compare-row">
+        <div class="before-box">
+          <div class="box-label"><span>【复制前 · AI 原始文本】</span></div>
+          <pre id="raw-1" class="raw-text">已知抛物线 $y = -\frac{1}{2}x^2 + 2x + 3$ 与 $x$ 轴交于 $A, B$ 两点，点 $P$ 为第一象限抛物线上一动点，求 $\triangle PAB$ 面积的最大值及此时 $\frac{3-\sqrt{5}}{2}$ 的对应关系。</pre>
+        </div>
+        <div class="arrow-col">
+          <span class="arrow-pill">Ctrl+Shift+M</span>
+          <span style="font-size:18px;">➔</span>
+        </div>
+        <div class="after-box">
+          <div class="after-label">
+            <span>【秒贴进 Word 后 · 直接出结果】</span>
+            <span style="font-weight:400;color:#64748b;">双击任一公式可用 MathType 编辑</span>
+          </div>
+          <div class="word-paper">
+            已知抛物线
+            <span class="m-eq" onclick="showMtModal('y = -1/2 x² + 2x + 3')"><span class="m-v">y</span><span class="m-op">=</span>&minus;<span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><span><span class="m-v">x</span><span class="m-sup">2</span></span><span class="m-op">+</span>2<span class="m-v">x</span><span class="m-op">+</span>3</span>
+            与 <span class="m-eq" onclick="showMtModal('x')"><span class="m-v">x</span></span> 轴交于
+            <span class="m-eq" onclick="showMtModal('A, B')"><span class="m-v">A</span>, <span class="m-v">B</span></span> 两点，点
+            <span class="m-eq" onclick="showMtModal('P')"><span class="m-v">P</span></span> 为第一象限抛物线上一动点，求
+            <span class="m-eq" onclick="showMtModal('△PAB')">&triangle;<span class="m-v">PAB</span></span> 面积的最大值及此时
+            <span class="m-eq" onclick="showMtModal('(3 - √5) / 2')"><span class="m-frac"><span class="m-num">3 &minus; <span class="m-sqrt"><span class="m-rad">&radic;</span><span class="m-radicand">5</span></span></span><span class="m-den">2</span></span></span>
+            的对应关系。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 场景二 -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="scene-tag">场景二</span>
+          <h2>老师完全不会代码，直接复制“大白话手打算式”</h2>
+        </div>
+        <button class="copy-btn" onclick="copySample('raw-2', this)">📋 复制这段去 Word 试试</button>
+      </div>
+      <div class="compare-row">
+        <div class="before-box">
+          <div class="box-label"><span>【复制前 · 微信群 / 备课本纯文字】</span></div>
+          <pre id="raw-2" class="raw-text">计算：(-1/2)⁻² + √12 - |1 - √3| + 2cos30°
+当 x ∈ [-1, 3) 时，求分式 (x² - 4)/(x - 2) 的值，并对比 1/2x² 与 3/2²。</pre>
+        </div>
+        <div class="arrow-col">
+          <span class="arrow-pill">Ctrl+Shift+M</span>
+          <span style="font-size:18px;">➔</span>
+        </div>
+        <div class="after-box">
+          <div class="after-label">
+            <span>【秒贴进 Word 后 · 直接出结果】</span>
+            <span style="font-weight:400;color:#64748b;">自动区分 1/2x² 与分母平方 3/2²</span>
+          </div>
+          <div class="word-paper">
+            <div>
+              计算：<span class="m-eq" onclick="showMtModal('(-1/2)⁻² + √12 - |1 - √3| + 2cos30°')"><span class="m-tall-fence">(</span>&minus;<span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><span class="m-tall-fence">)</span><span class="m-sup">&minus;2</span><span class="m-op">+</span><span class="m-sqrt"><span class="m-rad">&radic;</span><span class="m-radicand">12</span></span><span class="m-op">&minus;</span>|1<span class="m-op">&minus;</span><span class="m-sqrt"><span class="m-rad">&radic;</span><span class="m-radicand">3</span></span>|<span class="m-op">+</span>2cos30&deg;</span>
+            </div>
+            <div>
+              当 <span class="m-eq" onclick="showMtModal('x ∈ [-1, 3)')"><span class="m-v">x</span><span class="m-op">&isin;</span>[&minus;1, 3)</span> 时，求分式
+              <span class="m-eq" onclick="showMtModal('(x² - 4)/(x - 2)')"><span class="m-frac"><span class="m-num"><span class="m-v">x</span><span class="m-sup">2</span> &minus; 4</span><span class="m-den"><span class="m-v">x</span> &minus; 2</span></span></span>
+              的值，并对比
+              <span class="m-eq" onclick="showMtModal('(1/2)x²')"><span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><span><span class="m-v">x</span><span class="m-sup">2</span></span></span>
+              与
+              <span class="m-eq" onclick="showMtModal('3 / (2²)')"><span class="m-frac"><span class="m-num">3</span><span class="m-den">2<span class="m-sup">2</span></span></span></span>。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 场景三 -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="scene-tag">场景三</span>
+          <h2>同行四项选择题、填空题、几何证明题，版式原样保住</h2>
+        </div>
+        <button class="copy-btn" onclick="copySample('raw-3', this)">📋 复制这段去 Word 试试</button>
+      </div>
+      <div class="compare-row">
+        <div class="before-box">
+          <div class="box-label"><span>【复制前 · 横排选项与几何推导】</span></div>
+          <pre id="raw-3" class="raw-text">12．下列各数中，小于 -1/2 的是（    ）
+（A）-1/3	（B）-√3/2	（C）0	（D）1/2
+如图1：在 Rt△ABC 中，∠ACB = 90°，DE // BC，且 AD：DB = 2：3，
+∵ △ADE∽△ABC，∴ S△ADE∶S△ABC = 4∶25；旋转得 △AD'E'。</pre>
+        </div>
+        <div class="arrow-col">
+          <span class="arrow-pill">Ctrl+Shift+M</span>
+          <span style="font-size:18px;">➔</span>
+        </div>
+        <div class="after-box">
+          <div class="after-label"><span>【秒贴进 Word 后 · 选项间距与标号纹丝不动】</span></div>
+          <div class="word-paper">
+            <div>12．下列各数中，小于 <span class="m-eq" onclick="showMtModal('-1/2')">&minus;<span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span></span> 的是（&nbsp;&nbsp;&nbsp;&nbsp;）</div>
+            <div style="display:flex;flex-wrap:wrap;gap:18px;">
+              <span>（A）<span class="m-eq" onclick="showMtModal('-1/3')">&minus;<span class="m-frac"><span class="m-num">1</span><span class="m-den">3</span></span></span></span>
+              <span>（B）<span class="m-eq" onclick="showMtModal('-√3/2')">&minus;<span class="m-frac"><span class="m-num"><span class="m-sqrt"><span class="m-rad">&radic;</span><span class="m-radicand">3</span></span></span><span class="m-den">2</span></span></span></span>
+              <span>（C）0</span>
+              <span>（D）<span class="m-eq" onclick="showMtModal('1/2')"><span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span></span></span>
+            </div>
+            <div>
+              如图1：在 <span class="m-eq" onclick="showMtModal('Rt△ABC')">Rt&triangle;<span class="m-v">ABC</span></span> 中，<span class="m-eq" onclick="showMtModal('∠ACB = 90°')">&ang;<span class="m-v">ACB</span><span class="m-op">=</span>90&deg;</span>，<span class="m-eq" onclick="showMtModal('DE // BC')"><span class="m-v">DE</span><span class="m-op">&parallel;</span><span class="m-v">BC</span></span>，且 <span class="m-eq" onclick="showMtModal('AD : DB = 2 : 3')"><span class="m-v">AD</span> : <span class="m-v">DB</span><span class="m-op">=</span>2 : 3</span>，
+            </div>
+            <div>
+              <span class="m-eq" onclick="showMtModal('∵ △ADE ∽ △ABC')">&becaus; &triangle;<span class="m-v">ADE</span><span class="m-op">&sim;</span>&triangle;<span class="m-v">ABC</span></span>，<span class="m-eq" onclick="showMtModal('∴ S_△ADE : S_△ABC = 4 : 25')">&there4; <span><span class="m-v">S</span><span class="m-sub">&triangle;<span class="m-v">ADE</span></span></span> : <span><span class="m-v">S</span><span class="m-sub">&triangle;<span class="m-v">ABC</span></span></span><span class="m-op">=</span>4 : 25</span>；旋转得 <span class="m-eq" onclick="showMtModal('△AD′E′')">&triangle;<span class="m-v">AD</span>&prime;<span class="m-v">E</span>&prime;</span>。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 场景四 -->
+    <section class="card">
+      <div class="card-head">
+        <div>
+          <span class="scene-tag">场景四</span>
+          <h2>专治日常老卷子里的“全角宽体字”与自动缩小的 ½</h2>
+        </div>
+        <button class="copy-btn" onclick="copySample('raw-4', this)">📋 复制这段去 Word 试试</button>
+      </div>
+      <div class="compare-row">
+        <div class="before-box">
+          <div class="box-label"><span>【复制前 · 输入法误触全角 + Word 自动缩成 ½】</span></div>
+          <pre id="raw-4" class="raw-text">已知抛物线 ｙ＝－１／２ｘ²＋２ｘ＋３，当 ｘ∈［－１，３）时求值；
+化简二次函数 y = -½x² – 2x + ¾ 的顶点式。</pre>
+        </div>
+        <div class="arrow-col">
+          <span class="arrow-pill">Ctrl+Shift+M</span>
+          <span style="font-size:18px;">➔</span>
+        </div>
+        <div class="after-box">
+          <div class="after-label"><span>【秒贴进 Word 后 · 一步拉齐成标准公式】</span></div>
+          <div class="word-paper">
+            <div>
+              已知抛物线 <span class="m-eq" onclick="showMtModal('y = -1/2 x² + 2x + 3')"><span class="m-v">y</span><span class="m-op">=</span>&minus;<span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><span><span class="m-v">x</span><span class="m-sup">2</span></span><span class="m-op">+</span>2<span class="m-v">x</span><span class="m-op">+</span>3</span>，当 <span class="m-eq" onclick="showMtModal('x ∈ [-1, 3)')"><span class="m-v">x</span><span class="m-op">&isin;</span>[&minus;1, 3)</span> 时求值；
+            </div>
+            <div>
+              化简二次函数 <span class="m-eq" onclick="showMtModal('y = -1/2 x² - 2x + 3/4')"><span class="m-v">y</span><span class="m-op">=</span>&minus;<span class="m-frac"><span class="m-num">1</span><span class="m-den">2</span></span><span><span class="m-v">x</span><span class="m-sup">2</span></span><span class="m-op">&minus;</span>2<span class="m-v">x</span><span class="m-op">+</span><span class="m-frac"><span class="m-num">3</span><span class="m-den">4</span></span></span> 的顶点式。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 场景五 & 六 -->
+    <div class="two-col">
+      <section class="card" style="margin-bottom:0;">
+        <div class="card-head" style="margin-bottom:10px;">
+          <div>
+            <span class="scene-tag">场景五 · 光标自动跟随</span>
+            <h2 style="font-size:17px;">正文多大它就多大，红笔批注自动变红</h2>
+          </div>
+          <div class="switch-group">
+            <button id="b-black" class="switch-btn active-black" onclick="toggleRed(false)">五号黑字正文</button>
+            <button id="b-red" class="switch-btn" onclick="toggleRed(true)">小四红字解析</button>
+          </div>
+        </div>
+        <p style="font-size:13px;color:#475569;margin:0 0 12px;">点击右上切换体验：在写红色教师版解析时按快捷键，贴出来的 MathType 公式自动变成同字号鲜红色！</p>
+        <div id="demo-paper" class="before-box word-paper" style="background:#ffffff;font-size:15px;">
+          【解析】由题意得 <span class="m-eq" onclick="showMtModal('Δ = b² - 4ac = 16 > 0')">&Delta;<span class="m-op">=</span><span><span class="m-v">b</span><span class="m-sup">2</span></span><span class="m-op">&minus;</span>4<span class="m-v">ac</span><span class="m-op">=</span>16<span class="m-op">&gt;</span>0</span>，故两根为 <span class="m-eq" onclick="showMtModal('x₁,₂ = (3 ± √16) / 2')"><span><span class="m-v">x</span><span class="m-sub">1,2</span></span><span class="m-op">=</span><span class="m-frac"><span class="m-num">3 &plusmn; <span class="m-sqrt"><span class="m-rad">&radic;</span><span class="m-radicand">16</span></span></span><span class="m-den">2</span></span></span>。
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:0;">
+        <span class="scene-tag">场景六 · 整份试卷批量转</span>
+        <h2 style="font-size:17px;margin:0 0 10px;">整份 .docx 试卷复制文件，1 秒全部转成 MathType</h2>
+        <p style="font-size:13px;color:#475569;margin:0 0 12px;">
+          手头有一整份含几十个 Word 自带公式框的试卷，同组老师想统一用 MathType 双击改题，不用打开文档一个个重敲：
+        </p>
+        <div class="before-box" style="font-size:13px;">
+          <div style="display:flex;justify-content:space-between;">
+            <strong>📄 九年级周周练04.docx</strong>
+            <span style="color:#64748b;">选中文件按 Ctrl + C</span>
+          </div>
+          <div style="text-align:center;color:#16a34a;font-weight:700;margin:8px 0;">⬇ 再按一下 Ctrl + Shift + M（不到 1 秒）</div>
+          <div style="display:flex;justify-content:space-between;color:#15803d;font-weight:700;">
+            <span>📄 九年级周周练04_公式版.docx</span>
+            <span>全部可双击用 MathType 编辑！</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 安全底线 + 怎么用 -->
+    <section class="card">
+      <h2 style="font-size:18px;margin:0 0 12px;">老师最放心的两条底线 + 两步上手</h2>
+      <div class="feature-grid" style="margin-bottom:16px;">
+        <div class="before-box">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">1. 卷头日期、时间、单位零误伤</div>
+          <div style="font-size:13px;color:#475569;">
+            复制 <code>2026-11-28 下午 14:30 在八（3）班测 P12-P15，车速 60 km/h，气温 25℃</code> 贴进 Word，全部保持原样文字，一个字都不乱动。
+          </div>
+        </div>
+        <div class="before-box">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:4px;">2. 残缺错式亮黄底提醒，绝不瞎改题目</div>
+          <div style="font-size:13px;color:#475569;">
+            万一复制的原题漏打了半边括号，工具绝不自作聪明偷改题目意思，而是保留原文如 <span style="background:#fde047;padding:1px 5px;border-radius:4px;font-family:monospace;">$\frac{x+1$</span> 标黄提醒您看一眼。
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:14px;color:#1e293b;">
+        <strong>两步上手：</strong>
+        ① 解压绿色包双击<strong>「启动_数学公式秒贴」</strong>（右下角出现绿底白字 <strong>【MT】</strong> 图标即就绪）；
+        ② 平时正常 <kbd>Ctrl + C</kbd> 复制文字，切回 Word 或 WPS 点好光标按 <kbd>Ctrl + Shift + M</kbd> 即可。
+      </div>
+
+      <div class="footer-note">
+        <strong>补充说明：</strong>本工具是一款独立的文档排版格式转换小助手，依据公开办公文档与矢量图形规范将文本算式转换为标准内嵌公式对象与高清矢量预览图，不包含、不分发、也不修改任何第三方商业软件组件或字库。文档日常查看、打印与导出 PDF 可直接高清显示；如需在 Word 内双击公式调用 MathType 做二次编辑，配合电脑上正常安装的 MathType 软件即可无缝打开修改。
+      </div>
+    </section>
+
+  </div>
+
+  <div id="mt-modal" class="modal-mask" onclick="closeMtModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;">
+          <span class="mt-icon">MT</span> 标准可编辑公式对象（非死图片）
+        </span>
+        <button onclick="closeMtModal()" style="border:none;background:transparent;cursor:pointer;font-size:14px;color:#64748b;">✕</button>
+      </div>
+      <div id="mt-expr" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;text-align:center;font-family:Consolas,monospace;font-size:14px;margin-bottom:12px;"></div>
+      <div style="font-size:13px;color:#475569;line-height:1.7;">
+        贴进 Word 后，这是一个完整的标准内嵌公式对象：只要您电脑里正常安装了 <strong>MathType</strong>，在 Word 里直接<strong>双击它</strong>就会立即弹出熟悉的 MathType 编辑窗口继续改数字、添符号！
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copySample(id, btn) {
+      var text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(function () {
+        var old = btn.innerText;
+        btn.innerText = "✓ 已复制！切到 Word 按 Ctrl+Shift+M";
+        setTimeout(function () { btn.innerText = old; }, 2400);
+      });
+    }
+    function toggleRed(isRed) {
+      var paper = document.getElementById("demo-paper");
+      var bBlack = document.getElementById("b-black");
+      var bRed = document.getElementById("b-red");
+      if (isRed) {
+        paper.style.color = "#dc2626";
+        paper.style.fontSize = "17px";
+        bRed.className = "switch-btn active-red";
+        bBlack.className = "switch-btn";
+      } else {
+        paper.style.color = "#111827";
+        paper.style.fontSize = "15px";
+        bBlack.className = "switch-btn active-black";
+        bRed.className = "switch-btn";
+      }
+    }
+    function showMtModal(expr) {
+      document.getElementById("mt-expr").innerText = expr;
+      document.getElementById("mt-modal").style.display = "flex";
+    }
+    function closeMtModal() {
+      document.getElementById("mt-modal").style.display = "none";
+    }
+  </script>
+</body>
+</html>

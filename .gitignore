@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+v1.0.0_*/
+v1.1.0_*/
+v1.2.0_*/
+**/tests/verify_all.py
+*/02_配置与运行日志/logs/*.jsonl
+*/02_配置与运行日志/logs/*.json
+*/02_配置与运行日志/logs/*.log
+**/logs/*.log
+**/logs/*.jsonl
+**/outputs/
+*.pre_mt.docx
+Thumbs.db
+.DS_Store

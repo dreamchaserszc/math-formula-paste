@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微信公众号排版成稿 · 数学公式秒贴</title>
+</head>
+<body style="margin:0;padding:0;background:#f2f3f5;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;">
+
+  <!-- 顶部作者操作条（不会被复制进公众号正文） -->
+  <div style="position:sticky;top:0;z-index:50;background:#1e293b;color:#ffffff;padding:10px 18px;box-shadow:0 2px 10px rgba(0,0,0,0.12);">
+    <div style="max-width:677px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+      <div style="font-size:13px;color:#e2e8f0;">
+        📱 <strong>微信公众号成品推文预览</strong>（效果 + 功能 + 对象 + 速度 + 安全 + 用法 + 下载）
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button id="copy-url-btn" onclick="copyReleaseUrl()" style="background:#334155;color:#ffffff;border:1px solid #475569;border-radius:6px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;">
+          🔗 复制「阅读原文」链接
+        </button>
+        <button id="copy-wx-btn" onclick="copyToWeChat()" style="background:#07c160;color:#ffffff;border:none;border-radius:6px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;">
+          📋 一键复制排版（直接去公众号后台 Ctrl+V）
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模拟微信手机/电脑端阅读白纸画布 -->
+  <div style="max-width:677px;margin:20px auto 48px;background:#ffffff;padding:32px 24px 44px;box-shadow:0 2px 16px rgba(0,0,0,0.05);border-radius:6px;">
+
+    <!-- 模拟公众号顶部标题区（公众号后台标题栏单独填写，不混入正文复制） -->
+    <div style="padding-bottom:20px;margin-bottom:24px;border-bottom:1px solid #f0f0f0;">
+      <h1 style="margin:0 0 12px;font-size:22px;line-height:1.4;font-weight:700;color:#191919;letter-spacing:0.5px;">
+        出卷再也不用重敲公式了！0.1 秒把文字贴成 Word 里的 MathType 公式
+      </h1>
+      <div style="font-size:13px;color:#888888;display:flex;align-items:center;gap:10px;">
+        <span style="background:#f2f2f2;color:#666666;padding:1px 6px;border-radius:3px;font-size:12px;">原创</span>
+        <span style="color:#576b95;font-weight:500;">一线数学教研笔记</span>
+        <span>2026-11-28</span>
+      </div>
+    </div>
+
+    <!-- ==================== 以下为可一键粘入 mp.weixin.qq.com 的纯净公众号正文 ==================== -->
+    <div id="wx-article-content" style="font-size:15px;line-height:1.85;color:#333333;letter-spacing:0.5px;word-break:break-word;">
+
+      <p style="margin:0 0 16px;">各位数学同行，平时晚上出周周练、编学案、整理错题卷的时候，你是不是也经常卡在<strong>“往 Word 里搬公式”</strong>这件苦差事上：</p>
+
+      <section style="background:#f8faf9;border-left:4px solid #07c160;border-radius:0 8px 8px 0;padding:14px 16px;margin:0 0 20px;font-size:14px;color:#444444;line-height:1.8;">
+        <p style="margin:0 0 8px;">• 用<strong>豆包、DeepSeek</strong>搜题写解析只要几秒，可一复制到 Word 里，满屏都是 <code style="background:#eef1ef;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;">$</code>、<code style="background:#eef1ef;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;">\frac</code>、<code style="background:#eef1ef;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;">\sqrt</code> 代码，删符号删到眼花；</p>
+        <p style="margin:0 0 8px;">• 从<strong>旧卷子、家长微信群、网页题库</strong>拷过来的题，算式全塌成 <code style="background:#eef1ef;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;">y=-1/2x^2</code>、<code style="background:#eef1ef;padding:1px 5px;border-radius:3px;font-family:Consolas,monospace;">√3/2</code> 这种干瘪纯文字，还得一个个点开公式框重敲；</p>
+        <p style="margin:0;">• 拿到别人发来的整份 Word 卷子，里面的公式格式五花八门，同组老师想统一改个数都费劲。</p>
+      </section>
+
+      <p style="margin:0 0 16px;">普通一线老师谁有工夫去背排版代码？为了把每天这半小时的无用功彻底省掉，我打磨了一个免安装桌面小助手——<strong style="color:#078843;">「数学公式秒贴」</strong>。</p>
+
+      <p style="margin:0 0 16px;">不用学任何语法，也不用打开网页来回导入导出。平时怎么复制文字就怎么复制，切回 Word（或 WPS）点好光标，按一下 <strong>Ctrl + Shift + M</strong>，<strong>眨眼间（约 0.1 秒）直接贴出成品！</strong></p>
+
+      <section style="background:#edfdf4;border:1px solid #a7f3d0;border-radius:8px;padding:12px 15px;margin:0 0 28px;font-size:14px;color:#065f46;line-height:1.75;">
+        <strong>👆 提前划个重点：</strong>贴进 Word 里的<strong>绝不是死图片</strong>！只要你电脑里装有 <strong>MathType</strong>，在 Word 里直接<strong>双击任意一个公式</strong>，就能立刻弹出熟悉的 MathType 窗口继续改数字、添符号，跟平时手敲出来的完全一样！
+      </section>
+
+      <!-- ==================== 第一部分：看效果 ==================== -->
+      <section style="text-align:center;margin:0 0 22px;">
+        <span style="display:inline-block;background:#078843;color:#ffffff;font-size:15px;font-weight:700;padding:6px 20px;border-radius:999px;letter-spacing:1px;">一、先看真实效果：复制前 vs 秒贴后</span>
+      </section>
+
+      <!-- 01 -->
+      <section style="margin:0 0 12px;display:flex;align-items:center;">
+        <span style="display:inline-block;background:#07c160;color:#ffffff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:4px;margin-right:10px;">场景 1</span>
+        <strong style="font-size:16.5px;color:#111111;">豆包 / DeepSeek 复制过来的“带代码回答”</strong>
+      </section>
+
+      <section style="background:#f6f7f9;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;margin:0 0 8px;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#6b7280;">【复制前 · AI 原始文本】</p>
+        <p style="margin:0;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.65;color:#374151;">已知抛物线 $y = -\frac{1}{2}x^2 + 2x + 3$ 与 $x$ 轴交于 $A, B$ 两点，求 $\triangle PAB$ 面积的最大值及 $\frac{3-\sqrt{5}}{2}$ 的值。</p>
+      </section>
+
+      <p style="margin:6px 0;text-align:center;font-size:12.5px;color:#078843;font-weight:700;">⬇ 切回 Word 点好光标，按一下 Ctrl + Shift + M</p>
+
+      <section style="background:#ffffff;border:1.5px solid #6ee7b7;border-radius:8px;overflow:hidden;margin:0 0 26px;box-shadow:0 3px 10px rgba(7,193,96,0.06);">
+        <section style="background:#f0fdf4;padding:6px 14px;border-bottom:1px solid #d1fae5;font-size:12px;color:#065f46;display:flex;justify-content:space-between;">
+          <strong>【贴进 Word 后 · 直接出结果】</strong>
+          <span>双击任一公式可用 MathType 编辑</span>
+        </section>
+        <section style="padding:14px 16px;font-family:'SimSun','Songti SC',serif;font-size:16px;line-height:2.1;color:#111111;">
+          已知抛物线
+          <svg width="152" height="38" viewBox="0 0 152 38" style="vertical-align:-13px;overflow:visible;">
+            <text x="2" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">y</text>
+            <text x="15" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">=</text>
+            <text x="29" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">−</text>
+            <text x="47" y="14" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">1</text>
+            <line x1="40" y1="19" x2="54" y2="19" stroke="#111" stroke-width="1.2"/>
+            <text x="47" y="34" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+            <text x="58" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">x</text>
+            <text x="67" y="15" font-family="Times New Roman,serif" font-size="11.5" fill="#111">2</text>
+            <text x="77" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">+ 2</text>
+            <text x="101" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">x</text>
+            <text x="113" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">+ 3</text>
+          </svg>
+          与 <i style="font-family:'Times New Roman',serif;font-size:17px;">x</i> 轴交于 <i style="font-family:'Times New Roman',serif;font-size:17px;">A</i>, <i style="font-family:'Times New Roman',serif;font-size:17px;">B</i> 两点，求
+          <svg width="50" height="22" viewBox="0 0 50 22" style="vertical-align:-4px;overflow:visible;">
+            <polygon points="2,18 9,5 16,18" fill="none" stroke="#111" stroke-width="1.2"/>
+            <text x="19" y="18" font-family="Times New Roman,serif" font-size="16.5" font-style="italic" fill="#111">PAB</text>
+          </svg>
+          面积的最大值及
+          <svg width="60" height="42" viewBox="0 0 60 42" style="vertical-align:-15px;overflow:visible;">
+            <text x="6" y="16" font-family="Times New Roman,serif" font-size="14" fill="#111">3 −</text>
+            <path d="M 30 11 L 33 17 L 37 3 L 52 3" fill="none" stroke="#111" stroke-width="1.15"/>
+            <text x="41" y="16" font-family="Times New Roman,serif" font-size="14" fill="#111">5</text>
+            <line x1="4" y1="22" x2="56" y2="22" stroke="#111" stroke-width="1.2"/>
+            <text x="30" y="37" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+          </svg>
+          的值。
+        </section>
+      </section>
+
+      <!-- 02 -->
+      <section style="margin:0 0 12px;display:flex;align-items:center;">
+        <span style="display:inline-block;background:#07c160;color:#ffffff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:4px;margin-right:10px;">场景 2</span>
+        <strong style="font-size:16.5px;color:#111111;">完全不会代码！手打的“大白话算式”直接转</strong>
+      </section>
+
+      <section style="background:#f6f7f9;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;margin:0 0 8px;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#6b7280;">【复制前 · 微信群 / 旧卷纯文字】</p>
+        <p style="margin:0;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.7;color:#374151;">计算：(-1/2)⁻² + √12 - |1 - √3| + 2cos30°<br/>对比日常写法：1/2x² 与 3/2²</p>
+      </section>
+
+      <p style="margin:6px 0;text-align:center;font-size:12.5px;color:#078843;font-weight:700;">⬇ 按一下 Ctrl + Shift + M</p>
+
+      <section style="background:#ffffff;border:1.5px solid #6ee7b7;border-radius:8px;overflow:hidden;margin:0 0 12px;box-shadow:0 3px 10px rgba(7,193,96,0.06);">
+        <section style="background:#f0fdf4;padding:6px 14px;border-bottom:1px solid #d1fae5;font-size:12px;color:#065f46;">
+          <strong>【贴进 Word 后 · 直接出结果】</strong>
+        </section>
+        <section style="padding:14px 16px;font-family:'SimSun','Songti SC',serif;font-size:16px;line-height:2.2;color:#111111;">
+          <div>
+            计算：
+            <svg width="246" height="42" viewBox="0 0 246 42" style="vertical-align:-15px;overflow:visible;">
+              <text x="2" y="26" font-family="Times New Roman,serif" font-size="24" fill="#111">(</text>
+              <text x="11" y="24" font-family="Times New Roman,serif" font-size="16" fill="#111">−</text>
+              <text x="28" y="15" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#111">1</text>
+              <line x1="21" y1="19.5" x2="35" y2="19.5" stroke="#111" stroke-width="1.2"/>
+              <text x="28" y="34" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#111">2</text>
+              <text x="37" y="26" font-family="Times New Roman,serif" font-size="24" fill="#111">)</text>
+              <text x="46" y="12" font-family="Times New Roman,serif" font-size="11.5" fill="#111">−2</text>
+              <text x="64" y="24" font-family="Times New Roman,serif" font-size="16.5" fill="#111">+</text>
+              <path d="M 78 18 L 81 25 L 86 8 L 106 8" fill="none" stroke="#111" stroke-width="1.2"/>
+              <text x="89" y="24" font-family="Times New Roman,serif" font-size="15.5" fill="#111">12</text>
+              <text x="112" y="24" font-family="Times New Roman,serif" font-size="16.5" fill="#111">−</text>
+              <line x1="127" y1="8" x2="127" y2="30" stroke="#111" stroke-width="1.15"/>
+              <text x="131" y="24" font-family="Times New Roman,serif" font-size="16" fill="#111">1 −</text>
+              <path d="M 157 18 L 160 25 L 164 8 L 176 8" fill="none" stroke="#111" stroke-width="1.2"/>
+              <text x="167" y="24" font-family="Times New Roman,serif" font-size="15.5" fill="#111">3</text>
+              <line x1="180" y1="8" x2="180" y2="30" stroke="#111" stroke-width="1.15"/>
+              <text x="186" y="24" font-family="Times New Roman,serif" font-size="16.5" fill="#111">+ 2cos30°</text>
+            </svg>
+          </div>
+          <div>
+            对比日常写法：
+            <svg width="42" height="38" viewBox="0 0 42 38" style="vertical-align:-13px;overflow:visible;">
+              <text x="10" y="14" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">1</text>
+              <line x1="3" y1="19" x2="17" y2="19" stroke="#111" stroke-width="1.2"/>
+              <text x="10" y="34" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+              <text x="21" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">x</text>
+              <text x="30" y="15" font-family="Times New Roman,serif" font-size="11.5" fill="#111">2</text>
+            </svg>
+            与
+            <svg width="30" height="40" viewBox="0 0 30 40" style="vertical-align:-15px;overflow:visible;">
+              <text x="14" y="14" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">3</text>
+              <line x1="3" y1="19" x2="26" y2="19" stroke="#111" stroke-width="1.2"/>
+              <text x="11" y="35" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+              <text x="17" y="28" font-family="Times New Roman,serif" font-size="10.5" fill="#111">2</text>
+            </svg>
+          </div>
+        </section>
+      </section>
+      <p style="margin:0 0 26px;font-size:13px;color:#666666;">▲ 手打 <code style="background:#f3f4f6;padding:1px 4px;border-radius:3px;">1/2x²</code> 自动认成系数二分之一；手打 <code style="background:#f3f4f6;padding:1px 4px;border-radius:3px;">3/2²</code> 自动认成分母平方，符合老师正常的书写习惯。</p>
+
+      <!-- 03 -->
+      <section style="margin:0 0 12px;display:flex;align-items:center;">
+        <span style="display:inline-block;background:#07c160;color:#ffffff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:4px;margin-right:10px;">场景 3</span>
+        <strong style="font-size:16.5px;color:#111111;">选择题、几何证明题，选项间距一点不乱</strong>
+      </section>
+
+      <section style="background:#f6f7f9;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;margin:0 0 8px;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#6b7280;">【复制前 · 横排四项选择题 + 几何推导】</p>
+        <p style="margin:0;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.7;color:#374151;">12．下列各数中，小于 -1/2 的是（    ）<br/>（A）-1/3   （B）-√3/2   （C）0   （D）1/2<br/>如图1：在 Rt△ABC 中，DE // BC，AD：DB = 2：3，∴ S△ADE∶S△ABC = 4∶25。</p>
+      </section>
+
+      <p style="margin:6px 0;text-align:center;font-size:12.5px;color:#078843;font-weight:700;">⬇ 按一下 Ctrl + Shift + M</p>
+
+      <section style="background:#ffffff;border:1.5px solid #6ee7b7;border-radius:8px;overflow:hidden;margin:0 0 26px;box-shadow:0 3px 10px rgba(7,193,96,0.06);">
+        <section style="background:#f0fdf4;padding:6px 14px;border-bottom:1px solid #d1fae5;font-size:12px;color:#065f46;">
+          <strong>【贴进 Word 后 · 标号与制表符对齐原封不动】</strong>
+        </section>
+        <section style="padding:14px 16px;font-family:'SimSun','Songti SC',serif;font-size:15.5px;line-height:2.15;color:#111111;">
+          <div>
+            12．下列各数中，小于
+            <svg width="30" height="38" viewBox="0 0 30 38" style="vertical-align:-13px;overflow:visible;">
+              <text x="1" y="24" font-family="Times New Roman,serif" font-size="16" fill="#111">−</text>
+              <text x="19" y="14" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#111">1</text>
+              <line x1="12" y1="19" x2="26" y2="19" stroke="#111" stroke-width="1.2"/>
+              <text x="19" y="34" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#111">2</text>
+            </svg>
+            的是（&nbsp;&nbsp;&nbsp;&nbsp;）
+          </div>
+          <div style="margin:2px 0 4px;">
+            （A）<svg width="30" height="38" viewBox="0 0 30 38" style="vertical-align:-13px;"><text x="1" y="24" font-family="Times New Roman,serif" font-size="16" fill="#111">−</text><text x="19" y="14" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#111">1</text><line x1="12" y1="19" x2="26" y2="19" stroke="#111" stroke-width="1.2"/><text x="19" y="34" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#111">3</text></svg>
+            &nbsp;&nbsp;&nbsp;（B）<svg width="42" height="42" viewBox="0 0 42 42" style="vertical-align:-15px;"><text x="1" y="26" font-family="Times New Roman,serif" font-size="16" fill="#111">−</text><path d="M 14 11 L 17 17 L 21 3 L 35 3" fill="none" stroke="#111" stroke-width="1.15"/><text x="24" y="16" font-family="Times New Roman,serif" font-size="13.5" fill="#111">3</text><line x1="12" y1="22" x2="38" y2="22" stroke="#111" stroke-width="1.2"/><text x="25" y="37" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#111">2</text></svg>
+            &nbsp;&nbsp;&nbsp;（C）0
+            &nbsp;&nbsp;&nbsp;（D）<svg width="20" height="38" viewBox="0 0 20 38" style="vertical-align:-13px;"><text x="10" y="14" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#111">1</text><line x1="3" y1="19" x2="17" y2="19" stroke="#111" stroke-width="1.2"/><text x="10" y="34" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#111">2</text></svg>
+          </div>
+          <div>
+            如图1：在 <span style="font-family:'Times New Roman',serif;">Rt△<i>ABC</i></span> 中，<span style="font-family:'Times New Roman',serif;"><i>DE</i> ∥ <i>BC</i></span>，<span style="font-family:'Times New Roman',serif;"><i>AD</i> : <i>DB</i> = 2 : 3</span>，
+            <svg width="166" height="28" viewBox="0 0 166 28" style="vertical-align:-8px;overflow:visible;">
+              <text x="1" y="18" font-family="Times New Roman,serif" font-size="16" fill="#111">∴</text>
+              <text x="19" y="18" font-family="Times New Roman,serif" font-size="16.5" font-style="italic" fill="#111">S</text>
+              <polygon points="28,23 32,15 36,23" fill="none" stroke="#111" stroke-width="1"/>
+              <text x="38" y="23" font-family="Times New Roman,serif" font-size="11" font-style="italic" fill="#111">ADE</text>
+              <text x="64" y="18" font-family="Times New Roman,serif" font-size="16" fill="#111">:</text>
+              <text x="73" y="18" font-family="Times New Roman,serif" font-size="16.5" font-style="italic" fill="#111">S</text>
+              <polygon points="82,23 86,15 90,23" fill="none" stroke="#111" stroke-width="1"/>
+              <text x="92" y="23" font-family="Times New Roman,serif" font-size="11" font-style="italic" fill="#111">ABC</text>
+              <text x="118" y="18" font-family="Times New Roman,serif" font-size="16" fill="#111">= 4 : 25</text>
+            </svg>。
+          </div>
+        </section>
+      </section>
+
+      <!-- 04 -->
+      <section style="margin:0 0 12px;display:flex;align-items:center;">
+        <span style="display:inline-block;background:#07c160;color:#ffffff;font-size:13px;font-weight:700;padding:2px 9px;border-radius:4px;margin-right:10px;">场景 4</span>
+        <strong style="font-size:16.5px;color:#111111;">专治老卷子“全角宽体字”与缩成一团的 ½</strong>
+      </section>
+
+      <section style="background:#f6f7f9;border:1px solid #e5e7eb;border-radius:8px;padding:12px 14px;margin:0 0 8px;">
+        <p style="margin:0 0 6px;font-size:12px;font-weight:700;color:#6b7280;">【复制前 · 输入法误触全角 + Word 自动缩小的 ½】</p>
+        <p style="margin:0;font-family:Consolas,'Courier New',monospace;font-size:13px;line-height:1.7;color:#374151;">ｙ＝－１／２ｘ²＋２ｘ＋３，ｘ∈［－１，３）<br/>y = -½x² – 2x + ¾</p>
+      </section>
+
+      <p style="margin:6px 0;text-align:center;font-size:12.5px;color:#078843;font-weight:700;">⬇ 按一下 Ctrl + Shift + M</p>
+
+      <section style="background:#ffffff;border:1.5px solid #6ee7b7;border-radius:8px;overflow:hidden;margin:0 0 32px;box-shadow:0 3px 10px rgba(7,193,96,0.06);">
+        <section style="background:#f0fdf4;padding:6px 14px;border-bottom:1px solid #d1fae5;font-size:12px;color:#065f46;">
+          <strong>【贴进 Word 后 · 一步拉齐成标准公式】</strong>
+        </section>
+        <section style="padding:14px 16px;font-family:'SimSun','Songti SC',serif;font-size:16px;line-height:2.2;color:#111111;">
+          <div>
+            <svg width="235" height="38" viewBox="0 0 235 38" style="vertical-align:-13px;overflow:visible;">
+              <text x="2" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">y</text>
+              <text x="14" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">= −</text>
+              <text x="46" y="14" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">1</text>
+              <line x1="39" y1="19" x2="53" y2="19" stroke="#111" stroke-width="1.2"/>
+              <text x="46" y="34" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+              <text x="57" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">x</text>
+              <text x="66" y="15" font-family="Times New Roman,serif" font-size="11.5" fill="#111">2</text>
+              <text x="76" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">+ 2</text>
+              <text x="100" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">x</text>
+              <text x="112" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">+ 3 ， </text>
+              <text x="156" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">x</text>
+              <text x="168" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">∈ [−1, 3)</text>
+            </svg>
+          </div>
+          <div>
+            <svg width="160" height="38" viewBox="0 0 160 38" style="vertical-align:-13px;overflow:visible;">
+              <text x="2" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">y</text>
+              <text x="14" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">= −</text>
+              <text x="46" y="14" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">1</text>
+              <line x1="39" y1="19" x2="53" y2="19" stroke="#111" stroke-width="1.2"/>
+              <text x="46" y="34" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">2</text>
+              <text x="57" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">x</text>
+              <text x="66" y="15" font-family="Times New Roman,serif" font-size="11.5" fill="#111">2</text>
+              <text x="76" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">− 2</text>
+              <text x="100" y="24" font-family="Times New Roman,serif" font-size="17" font-style="italic" fill="#111">x</text>
+              <text x="112" y="24" font-family="Times New Roman,serif" font-size="17" fill="#111">+</text>
+              <text x="134" y="14" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">3</text>
+              <line x1="127" y1="19" x2="141" y2="19" stroke="#111" stroke-width="1.2"/>
+              <text x="134" y="34" font-family="Times New Roman,serif" font-size="14" text-anchor="middle" fill="#111">4</text>
+            </svg>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== 第二部分：核心功能 ==================== -->
+      <section style="text-align:center;margin:0 0 20px;">
+        <span style="display:inline-block;background:#078843;color:#ffffff;font-size:15px;font-weight:700;padding:6px 20px;border-radius:999px;letter-spacing:1px;">二、四大核心功能：把出卷琐事一次包圆</span>
+      </section>
+
+      <section style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;margin:0 0 14px;">
+        <p style="margin:0 0 6px;font-size:15.5px;font-weight:700;color:#065f46;">1. 复制文字一键秒贴（有代码、没代码通吃）</p>
+        <p style="margin:0;font-size:14px;color:#444444;line-height:1.75;">不管是 AI 吐出来的带 <code style="background:#eef1ef;padding:1px 4px;border-radius:3px;">$</code> 排版指令文本、带表格的题目答案，还是老师随手敲的无代码算式，复制后在 Word 按一下快捷键直接贴成可双击用 MathType 编辑的标准公式。</p>
+      </section>
+
+      <section style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;margin:0 0 14px;">
+        <p style="margin:0 0 8px;font-size:15.5px;font-weight:700;color:#065f46;">2. 字号与颜色自动跟着光标走</p>
+        <p style="margin:0 0 10px;font-size:14px;color:#444444;line-height:1.75;">正文是五号字就自动贴五号，标题是小四就贴小四；写教师版用红字打批注时，贴出来的公式天生就是同字号鲜红色，不用挨个点开调色：</p>
+        <section style="background:#fffafa;border:1px solid #fecaca;border-radius:6px;padding:10px 14px;font-family:'SimSun','Songti SC',serif;font-size:15.5px;color:#d92d20;line-height:2.05;">
+          【教师版红字解析】由题意得 <span style="font-family:'Times New Roman',serif;">Δ = <i>b</i><sup>2</sup> − 4<i>ac</i> = 16 &gt; 0</span>，故两根为
+          <svg width="96" height="42" viewBox="0 0 96 42" style="vertical-align:-15px;overflow:visible;">
+            <text x="2" y="25" font-family="Times New Roman,serif" font-size="16.5" font-style="italic" fill="#d92d20">x</text>
+            <text x="10" y="30" font-family="Times New Roman,serif" font-size="11" fill="#d92d20">1,2</text>
+            <text x="27" y="25" font-family="Times New Roman,serif" font-size="16.5" fill="#d92d20">=</text>
+            <text x="43" y="16" font-family="Times New Roman,serif" font-size="13.5" fill="#d92d20">3 ±</text>
+            <path d="M 65 11 L 68 17 L 72 3 L 90 3" fill="none" stroke="#d92d20" stroke-width="1.15"/>
+            <text x="75" y="16" font-family="Times New Roman,serif" font-size="13.5" fill="#d92d20">16</text>
+            <line x1="41" y1="21.5" x2="92" y2="21.5" stroke="#d92d20" stroke-width="1.2"/>
+            <text x="66" y="36" font-family="Times New Roman,serif" font-size="13.5" text-anchor="middle" fill="#d92d20">2</text>
+          </svg>。
+        </section>
+      </section>
+
+      <section style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;margin:0 0 14px;">
+        <p style="margin:0 0 6px;font-size:15.5px;font-weight:700;color:#065f46;">3. 整份 .docx 试卷一键批量转换</p>
+        <p style="margin:0;font-size:14px;color:#444444;line-height:1.75;">手头有整份含 Word 自带公式框（或遗留 <code style="background:#eef1ef;padding:1px 4px;border-radius:3px;">$</code> 符号）的 <code style="background:#eef1ef;padding:1px 4px;border-radius:3px;">.docx</code> 试卷，支持单份或多份文件同时选中批量转成全部可双击用 MathType 编辑的新文档，页眉、页脚、分页符、制表符完整保留，原文件绝不覆盖。</p>
+      </section>
+
+      <section style="background:#f8faf9;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;margin:0 0 32px;">
+        <p style="margin:0 0 6px;font-size:15.5px;font-weight:700;color:#065f46;">4. 日常文字防误伤 + 残缺错式标黄兜底</p>
+        <p style="margin:0;font-size:14px;color:#444444;line-height:1.75;">卷头的考试日期（<code style="background:#eef1ef;padding:1px 4px;border-radius:3px;">2026-11-28</code>）、时间（<code style="background:#eef1ef;padding:1px 4px;border-radius:3px;">14:30</code>）、页码（<code style="background:#eef1ef;padding:1px 4px;border-radius:3px;">P12-P15</code>）、单位（<code style="background:#eef1ef;padding:1px 4px;border-radius:3px;">60 km/h</code>、<code style="background:#eef1ef;padding:1px 4px;border-radius:3px;">25℃</code>）稳稳保护不乱动；万一原题漏打了半边括号，工具绝不瞎改题意，而是用<span style="background:#fef08a;padding:1px 5px;border-radius:3px;color:#111;">亮黄色底纹</span>原样保留提醒人工核对。</p>
+      </section>
+
+      <!-- ==================== 第三部分：适用对象 ==================== -->
+      <section style="text-align:center;margin:0 0 20px;">
+        <span style="display:inline-block;background:#078843;color:#ffffff;font-size:15px;font-weight:700;padding:6px 20px;border-radius:999px;letter-spacing:1px;">三、适合谁用？能对什么对象使用？</span>
+      </section>
+
+      <section style="border:1px solid #d1fae5;border-radius:10px;overflow:hidden;margin:0 0 32px;">
+        <section style="padding:13px 16px;border-bottom:1px solid #e5e7eb;background:#ffffff;">
+          <strong style="color:#065f46;font-size:14.5px;">👩‍🏫 适用人群：</strong>
+          <span style="font-size:14px;color:#444444;">中小学一线数学老师、教研员、师范生——尤其适合平时高频用 AI 辅助备课、组周周练、编导学案，但不想折腾任何代码的老师。</span>
+        </section>
+        <section style="padding:13px 16px;border-bottom:1px solid #e5e7eb;background:#f8faf9;">
+          <strong style="color:#065f46;font-size:14.5px;">📋 可处理的文本对象：</strong>
+          <span style="font-size:14px;color:#444444;">豆包 / DeepSeek / Kimi / 元宝等大模型复制出来的回答、网页题库拖选的题目、微信群提取的错题文字、陈年旧卷里的手打算式。</span>
+        </section>
+        <section style="padding:13px 16px;border-bottom:1px solid #e5e7eb;background:#ffffff;">
+          <strong style="color:#065f46;font-size:14.5px;">📄 可处理的文档对象：</strong>
+          <span style="font-size:14px;color:#444444;">现成的 <code style="background:#f3f4f6;padding:1px 4px;border-radius:3px;">.docx</code> 数学试卷、讲义、练习册（内含 Word 自带公式框或遗留代码均可一键整卷转换）。</span>
+        </section>
+        <section style="padding:13px 16px;background:#f8faf9;">
+          <strong style="color:#065f46;font-size:14.5px;">💻 支持的软件与环境：</strong>
+          <span style="font-size:14px;color:#444444;">64 位 Windows 10 / Windows 11 电脑，同时支持 <strong>Microsoft Word 桌面版</strong>与 <strong>WPS 文字</strong>（多开窗口不串台）。</span>
+        </section>
+      </section>
+
+      <!-- ==================== 第四部分：运行速度 ==================== -->
+      <section style="text-align:center;margin:0 0 20px;">
+        <span style="display:inline-block;background:#078843;color:#ffffff;font-size:15px;font-weight:700;padding:6px 20px;border-radius:999px;letter-spacing:1px;">四、运行速度有多快？</span>
+      </section>
+
+      <p style="margin:0 0 14px;font-size:14.5px;color:#555555;">以前很多老师怕用转换插件，是因为一点转换屏幕就疯狂闪烁、公式窗口挨个弹出来卡上好几分钟。这款小工具在内存里直接完成编译，<strong>全程不弹窗、不闪屏、不卡鼠标</strong>：</p>
+
+      <section style="background:#edfdf4;border:1px solid #a7f3d0;border-radius:10px;padding:16px;margin:0 0 32px;">
+        <p style="margin:0 0 10px;font-size:14.5px;color:#111111;">⚡ <strong>单题 / 大段解析秒贴：约 <span style="color:#078843;font-size:17px;">0.05 ～ 0.15 秒</span></strong><br/><span style="font-size:13.5px;color:#555555;">按下快捷键的一瞬间公式已经落在 Word 光标处，体感跟普通 Ctrl + V 粘贴文字一样快。</span></p>
+        <p style="margin:0 0 10px;font-size:14.5px;color:#111111;">⚡ <strong>整份 40 道公式的 .docx 试卷：约 <span style="color:#078843;font-size:17px;">0.3 ～ 0.8 秒</span></strong><br/><span style="font-size:13.5px;color:#555555;">普通办公电脑不到 1 秒钟就能整卷转换完毕，多份卷子排着队也能瞬间处理完。</span></p>
+        <p style="margin:0;font-size:14.5px;color:#111111;">🍃 <strong>后台静默零负担：平时占用 CPU 为 <span style="color:#078843;font-size:17px;">0%</span></strong><br/><span style="font-size:13.5px;color:#555555;">安静缩在右下角托盘里待命，学校多年的老办公机跑起来也轻快流畅。</span></p>
+      </section>
+
+      <!-- ==================== 第五部分：安全性 ==================== -->
+      <section style="text-align:center;margin:0 0 20px;">
+        <span style="display:inline-block;background:#078843;color:#ffffff;font-size:15px;font-weight:700;padding:6px 20px;border-radius:999px;letter-spacing:1px;">五、安全吗？四重保障，保密考卷也能放心用</span>
+      </section>
+
+      <p style="margin:0 0 14px;font-size:14.5px;color:#555555;">老师电脑里装的经常是未公开的期中期末命题卷和辛苦排好的原稿，安全性必须放在第一位：</p>
+
+      <section style="background:#f8faf9;border:1px solid #d1fae5;border-radius:10px;padding:16px 18px;margin:0 0 32px;">
+        <p style="margin:0 0 12px;font-size:14px;color:#333333;line-height:1.8;">🔒 <strong>1. 100% 纯本地离线运行，考卷绝不外泄：</strong>不像网页在线工具需要把试卷上传到外部服务器，本工具全程只在这台电脑本地内存里完成转换，<strong>零联网、零上传、不绑账号</strong>，拔掉网线照样用，期中期末保密命题卷也能安心处理。</p>
+        <p style="margin:0 0 12px;font-size:14px;color:#333333;line-height:1.8;">🛡️ <strong>2. 原稿零触碰、剪贴板不误删：</strong>整份试卷转换永远是另存一份 <code style="background:#eef1ef;padding:1px 4px;border-radius:3px;">_公式版.docx</code> 新副本，<strong>绝不覆盖、绝不损坏原文件</strong>；单题秒贴自带剪贴板快照保护与窗口精准识别，不会冲掉你刚截好的几何图，多开 Word 和 WPS 也绝不贴串窗口。</p>
+        <p style="margin:0 0 12px;font-size:14px;color:#333333;line-height:1.8;">⚠️ <strong>3. 命题零篡改（宁可标黄，绝不瞎改）：</strong>数学卷子错一个负号就是教学事故。遇到原题括号没闭合或残缺算式，程序严守“零静默改写”铁律——<strong>绝不自作聪明偷改题目意思</strong>，一律亮黄底原样保留提醒老师核对。</p>
+        <p style="margin:0;font-size:14px;color:#333333;line-height:1.8;">🌱 <strong>4. 纯绿色免安装，系统干干净净：</strong>不装驱动、不改浏览器、无任何弹窗广告，核心脚本完全透明可读；不想用时双击「退出」再删掉文件夹即可彻底清零，不在电脑里留任何垃圾残留。</p>
+      </section>
+
+      <!-- ==================== 第六部分：怎么使用 ==================== -->
+      <section style="text-align:center;margin:0 0 20px;">
+        <span style="display:inline-block;background:#078843;color:#ffffff;font-size:15px;font-weight:700;padding:6px 20px;border-radius:999px;letter-spacing:1px;">六、怎么使用？（免安装，看一遍就会）</span>
+      </section>
+
+      <section style="background:#f8faf9;border:1px solid #d1fae5;border-radius:10px;padding:16px 18px;margin:0 0 16px;">
+        <p style="margin:0 0 8px;font-size:15.5px;font-weight:700;color:#065f46;">🔧 准备工作（仅第一次需要点一下）</p>
+        <p style="margin:0;font-size:14px;color:#333333;line-height:1.8;">把绿色便携包完整解压到任意文件夹，双击里面的<strong>「启动_数学公式秒贴」</strong>，电脑右下角托盘出现绿底白字 <strong>【MT】</strong> 小图标就代表启动好了（右键小图标可勾选<strong>「开机自动启动」</strong>，以后开机直接用；不用时双击「退出」即可关闭）。</p>
+      </section>
+
+      <section style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;margin:0 0 16px;">
+        <p style="margin:0 0 8px;font-size:15.5px;font-weight:700;color:#111111;">📌 用法一：日常复制题目文字秒贴进 Word</p>
+        <p style="margin:0 0 6px;font-size:14px;color:#333333;"><strong>第 1 步：</strong>在豆包、DeepSeek、微信或旧文档里选中题目文字，按 <strong>Ctrl + C</strong> 复制；</p>
+        <p style="margin:0 0 6px;font-size:14px;color:#333333;"><strong>第 2 步：</strong>切回 Word 或 WPS 文字，把光标点在要放题目的位置；</p>
+        <p style="margin:0;font-size:14px;color:#333333;"><strong>第 3 步：</strong>按一下 <strong>Ctrl + Shift + M</strong> —— 直接贴好标准公式，双击即可用 MathType 修改！</p>
+      </section>
+
+      <section style="background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 18px;margin:0 0 32px;">
+        <p style="margin:0 0 8px;font-size:15.5px;font-weight:700;color:#111111;">📌 用法二：整份 .docx 试卷一键转 MathType</p>
+        <p style="margin:0 0 6px;font-size:14px;color:#333333;"><strong>第 1 步：</strong>在电脑文件夹里选中那份 <code style="background:#f3f4f6;padding:1px 4px;border-radius:3px;">.docx</code> 试卷，按 <strong>Ctrl + C</strong> 复制文件（或直接双击右下角托盘【MT】绿标选择文件）；</p>
+        <p style="margin:0;font-size:14px;color:#333333;"><strong>第 2 步：</strong>按一下 <strong>Ctrl + Shift + M</strong> —— 不到 1 秒，同文件夹下立刻生成一份 <code style="background:#f3f4f6;padding:1px 4px;border-radius:3px;">原文件名_公式版.docx</code>，打开就能全部双击用 MathType 编辑！</p>
+      </section>
+
+      <!-- ==================== 第七部分：免费下载页 ==================== -->
+      <section style="text-align:center;margin:0 0 20px;">
+        <span style="display:inline-block;background:#078843;color:#ffffff;font-size:15px;font-weight:700;padding:6px 20px;border-radius:999px;letter-spacing:1px;">七、免费下载获取（绿色免安装版）</span>
+      </section>
+
+      <section style="background:#edfdf4;border:1.5px solid #6ee7b7;border-radius:10px;padding:18px;margin:0 0 28px;">
+        <p style="margin:0 0 8px;font-size:15px;font-weight:700;color:#065f46;">📦 Windows 绿色便携版直接下载页（GitHub Releases）：</p>
+        <p style="margin:0 0 8px;background:#ffffff;border:1px solid #a7f3d0;border-radius:6px;padding:9px 12px;font-family:Consolas,'Courier New',monospace;font-size:13px;color:#078843;word-break:break-all;font-weight:700;">
+          https://github.com/dreamchaserszc/math-formula-paste/releases/tag/v1.3.0
+        </p>
+        <p style="margin:0 0 14px;font-size:13px;color:#374151;line-height:1.7;">
+          ▲ 打开上方页面后，往下拉到 <strong>Assets</strong> 一栏，点击下载 <strong>数学公式秒贴-v1.3.0-绿色便携版 (Windows免安装).zip</strong>，完整解压后即可直接使用（无需安装 Python 或任何运行库）。
+        </p>
+        <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#065f46;">🌐 项目开源与中英文说明主页：</p>
+        <p style="margin:0 0 12px;background:#ffffff;border:1px solid #d1fae5;border-radius:6px;padding:8px 12px;font-family:Consolas,'Courier New',monospace;font-size:12.5px;color:#334155;word-break:break-all;">
+          https://github.com/dreamchaserszc/math-formula-paste
+        </p>
+        <p style="margin:0;font-size:12.5px;color:#065f46;line-height:1.7;">
+          💡 <strong>小提示：</strong>微信内若无法直接点击外链跳转，请<strong>长按复制上方网址发到电脑浏览器打开下载</strong>，或直接点击本文左下角<strong>「阅读原文」</strong>直达下载页。
+        </p>
+      </section>
+
+      <!-- 合规免责声明 -->
+      <section style="border-top:1px solid #eeeeee;padding-top:14px;font-size:12px;color:#888888;line-height:1.75;">
+        补充说明：本工具是一款独立的文档排版格式转换小助手，依据公开办公文档与矢量图形规范将文本算式转换为标准内嵌公式对象与高清矢量预览图，不包含、不分发、也不修改任何第三方商业软件组件或字库。文档日常查看、打印与导出 PDF 可直接高清显示；如需在 Word 内双击公式调用 MathType 做二次编辑，配合电脑上正常安装的 MathType 软件即可无缝打开修改。
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    function copyReleaseUrl() {
+      var btn = document.getElementById("copy-url-btn");
+      navigator.clipboard.writeText("https://github.com/dreamchaserszc/math-formula-paste/releases/tag/v1.3.0").then(function () {
+        var old = btn.innerText;
+        btn.innerText = "✓ 已复制下载页链接（可填入公众号阅读原文）";
+        setTimeout(function () { btn.innerText = old; }, 2800);
+      });
+    }
+    function copyToWeChat() {
+      var node = document.getElementById("wx-article-content");
+      var btn = document.getElementById("copy-wx-btn");
+      var range = document.createRange();
+      range.selectNodeContents(node);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      var ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      sel.removeAllRanges();
+      if (ok) {
+        var old = btn.innerText;
+        btn.style.background = "#059669";
+        btn.innerText = "✓ 已复制全篇排版！打开公众号后台直接按 Ctrl+V 即可";
+        setTimeout(function () {
+          btn.style.background = "#07c160";
+          btn.innerText = old;
+        }, 3000);
+      }
+    }
+  </script>
+</body>
+</html>
